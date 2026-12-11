@@ -13,7 +13,6 @@ import {
   Dumbbell,
   Eye,
   EyeOff,
-  Flame,
   HeartPulse,
   LayoutDashboard,
   LogOut,
@@ -312,33 +311,6 @@ function Landing({ onLogin, onRegister }) {
     },
   ];
 
-  const facilities = [
-    {
-      title: "Strength Training",
-      kicker: "HEAVY DUTY ZONE",
-      desc: "Olympic power cages, competition barbells, calibrated cast iron plates.",
-      image: "/images/facility-strength.jpg",
-    },
-    {
-      title: "Cardio Zone",
-      kicker: "ENDURANCE ARENA",
-      desc: "Commercial treadmills, stairmasters and high-performance monitors.",
-      image: "/images/facility-cardio.jpg",
-    },
-    {
-      title: "Free Weights",
-      kicker: "PRECISION RIG",
-      desc: "Tiered dumbbells up to 50kg, precision kettlebells and adjustable benches.",
-      image: "/images/facility-freeweights.jpg",
-    },
-    {
-      title: "Functional Training",
-      kicker: "AGILITY & POWER",
-      desc: "Indoor green sprint turf track, heavy prowler sleds and battle ropes.",
-      image: "/images/facility-functional.jpg",
-    },
-  ];
-
   const testimonials = [
     {
       name: "Rohit Kumar",
@@ -418,7 +390,6 @@ function Landing({ onLogin, onRegister }) {
           <button type="button" onClick={() => scrollTo("home")}>Home</button>
           <button type="button" onClick={() => scrollTo("method")}>Method</button>
           <button type="button" onClick={() => scrollTo("membership")}>Membership</button>
-          <button type="button" onClick={() => scrollTo("facilities")}>Facilities</button>
           <button type="button" onClick={() => scrollTo("transformation")}>Transformation</button>
           <button type="button" onClick={() => scrollTo("contact")}>Contact</button>
         </nav>
@@ -456,7 +427,6 @@ function Landing({ onLogin, onRegister }) {
             <button type="button" onClick={() => scrollTo("home")}>Home</button>
             <button type="button" onClick={() => scrollTo("method")}>Method</button>
             <button type="button" onClick={() => scrollTo("membership")}>Membership</button>
-            <button type="button" onClick={() => scrollTo("facilities")}>Facilities</button>
             <button type="button" onClick={() => scrollTo("transformation")}>Transformation</button>
             <button type="button" onClick={() => scrollTo("contact")}>Contact</button>
           </div>
@@ -662,10 +632,9 @@ function Landing({ onLogin, onRegister }) {
       <section className="membership-section" id="membership">
         <div className="membership-header-row">
           <div>
-            <span className="kicker-tag">MEMBERSHIP, WITHOUT THE FRICTION</span>
+            <span className="kicker-tag">MEMBERSHIP PLANS</span>
             <h2 className="section-huge-heading">
-              CHOOSE YOUR<br />
-              <span className="text-crimson">COMMITMENT.</span>
+              CHOOSE YOUR <span className="text-crimson">PLAN.</span>
             </h2>
           </div>
           <button
@@ -677,119 +646,71 @@ function Landing({ onLogin, onRegister }) {
           </button>
         </div>
 
-        <div className="membership-interactive-layout">
-          <div className="membership-ambient-side">
-            <div className="plates-art-wrap">
-              <div className="ambient-plate plate-3">45</div>
-              <div className="ambient-plate plate-2">25</div>
-              <div className="ambient-plate plate-1">W</div>
-              <div className="ambient-ember-glow" />
+        <div className="membership-cards-grid">
+          {loadingPlans ? (
+            <div className="plan-skeleton-row">
+              <div className="plan-skeleton-card" />
+              <div className="plan-skeleton-card popular" />
+              <div className="plan-skeleton-card" />
             </div>
-            <div className="membership-side-quote">
-              <Flame size={18} className="text-crimson" />
-              <p>Transparent pricing from MongoDB. Zero hidden front-desk fees. Secure Razorpay checkout.</p>
+          ) : sortedPlans.length === 0 ? (
+            <div className="empty-plans-box">
+              <Trophy size={32} />
+              <h3>Active Plans Updating</h3>
+              <p>Please check back shortly or contact Warriors Gym front desk.</p>
             </div>
-          </div>
+          ) : (
+            sortedPlans.map((plan, idx) => {
+              const popular = isPopular(plan, idx, sortedPlans.length);
+              const durationLabel = formatPlanDuration(plan.duration, plan.durationUnit);
+              const featuresList = Array.isArray(plan.features) && plan.features.length > 0
+                ? plan.features
+                : ["Full access to gym floor", "Personalized workout routine", "Diet guidance & accountability", "Digital member portal"];
 
-          <div className="membership-cards-grid">
-            {loadingPlans ? (
-              <div className="plan-skeleton-row">
-                <div className="plan-skeleton-card" />
-                <div className="plan-skeleton-card popular" />
-                <div className="plan-skeleton-card" />
-              </div>
-            ) : sortedPlans.length === 0 ? (
-              <div className="empty-plans-box">
-                <Trophy size={32} />
-                <h3>Active Plans Updating</h3>
-                <p>Please check back shortly or contact Warriors Gym front desk.</p>
-              </div>
-            ) : (
-              sortedPlans.map((plan, idx) => {
-                const popular = isPopular(plan, idx, sortedPlans.length);
-                const durationLabel = `${plan.duration} ${String(plan.durationUnit || "MONTHS").toLowerCase()}`;
-                const durationSubtitle = `For ${plan.duration} ${String(plan.durationUnit || "MONTHS").toLowerCase()} of focused training.`;
-                const featuresList = Array.isArray(plan.features) && plan.features.length > 0
-                  ? plan.features
-                  : ["Full access to gym floor", "Personalized workout routine", "Diet guidance & accountability", "Digital member portal"];
-
-                return (
-                  <div
-                    key={plan.id}
-                    className={`cinematic-plan-card ${popular ? "is-popular-card" : ""}`}
-                  >
-                    {popular && (
-                      <div className="popular-badge-pill">
-                        MOST POPULAR
-                      </div>
-                    )}
-                    <div className="plan-card-header">
-                      <div className="plan-title-row">
-                        <h3 className="plan-card-name">
-                          WARRIOR {plan.name.toUpperCase()}
-                        </h3>
-                      </div>
-                      <div className="plan-price-block">
-                        <span className="plan-price-val">{money.format(plan.price)}</span>
-                        <span className="plan-price-period">/ {durationLabel}</span>
-                      </div>
-                      <p className="plan-card-subtitle">{durationSubtitle}</p>
+              return (
+                <div
+                  key={plan.id}
+                  className={`cinematic-plan-card ${popular ? "is-popular-card" : ""}`}
+                >
+                  {popular && (
+                    <div className="popular-badge-pill">
+                      MOST POPULAR
                     </div>
-
-                    <div className="plan-features-list">
-                      {featuresList.map((feat, fIdx) => (
-                        <div key={fIdx} className="feature-item">
-                          <Check size={14} className="feature-check-icon" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
+                  )}
+                  <div className="plan-card-header">
+                    <div className="plan-title-row">
+                      <h3 className="plan-card-name">
+                        {plan.name}
+                      </h3>
                     </div>
-
-                    <div className="plan-card-footer">
-                      <button
-                        type="button"
-                        className={`plan-cta-btn ${popular ? "btn-popular-crimson" : "btn-standard-glass"}`}
-                        onClick={() => onRegister(plan.id)}
-                      >
-                        {popular ? "Choose Plan" : "Get Started"} <ArrowUpRight size={15} />
-                      </button>
+                    <div className="landing-plan-price">
+                      <span className="plan-price-val">{money.format(plan.price)}</span>
+                      <span className="plan-price-period">/ {durationLabel}</span>
                     </div>
                   </div>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </section>
 
-      {/* 6. PREMIUM FACILITIES */}
-      <section className="facilities-section" id="facilities">
-        <div className="section-title-wrap">
-          <span className="kicker-tag">PREMIUM FACILITIES</span>
-          <h2 className="section-huge-heading">
-            EVERYTHING YOU NEED UNDER <span className="text-crimson">ONE ROOF.</span>
-          </h2>
-        </div>
+                  <div className="landing-plan-features">
+                    {featuresList.map((feat, fIdx) => (
+                      <div key={fIdx} className="feature-item">
+                        <Check size={14} className="feature-check-icon" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
 
-        <div className="facilities-grid">
-          {facilities.map((fac, idx) => (
-            <div key={idx} className="facility-card">
-              <div className="facility-img-wrap">
-                <img
-                  src={fac.image}
-                  alt={fac.title}
-                  className="facility-img"
-                  loading="lazy"
-                />
-                <div className="facility-img-gradient" />
-              </div>
-              <div className="facility-content">
-                <span className="facility-kicker">{fac.kicker}</span>
-                <h3 className="facility-title">{fac.title}</h3>
-                <p className="facility-desc">{fac.desc}</p>
-              </div>
-            </div>
-          ))}
+                  <div className="plan-card-footer">
+                    <button
+                      type="button"
+                      className={`plan-cta-btn ${popular ? "btn-popular-crimson" : "btn-standard-glass"}`}
+                      onClick={() => onRegister(plan.id)}
+                    >
+                      Choose plan <ArrowUpRight size={15} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
       </section>
 
@@ -980,7 +901,6 @@ function Landing({ onLogin, onRegister }) {
             <button type="button" onClick={() => scrollTo("home")}>Home</button>
             <button type="button" onClick={() => scrollTo("method")}>Method</button>
             <button type="button" onClick={() => scrollTo("membership")}>Membership</button>
-            <button type="button" onClick={() => scrollTo("facilities")}>Facilities</button>
             <button type="button" onClick={() => scrollTo("transformation")}>Transformation</button>
             <button type="button" onClick={() => scrollTo("contact")}>Contact</button>
           </nav>
@@ -1788,7 +1708,7 @@ function getPlanTier(plan, allPlans = []) {
   };
 }
 
-function formatDurationSubtitle(duration, durationUnit) {
+function formatPlanDuration(duration, durationUnit) {
   const d = Number(duration) || 1;
   const unit = (durationUnit || "months").toLowerCase();
   let unitText = unit;
@@ -1799,7 +1719,7 @@ function formatDurationSubtitle(duration, durationUnit) {
   } else if (unit.startsWith("year")) {
     unitText = d === 1 ? "year" : "years";
   }
-  return `For ${d} ${unitText} of focused training.`;
+  return `${d} ${unitText}`;
 }
 
 function MembershipPage({ plans, membership, days, onPurchase, initialPlanId = null }) {
@@ -1866,7 +1786,7 @@ function MembershipPage({ plans, membership, days, onPurchase, initialPlanId = n
       <div className="plans-grid">
         {plans.map((plan) => {
           const tier = getPlanTier(plan, plans);
-          const durationText = formatDurationSubtitle(plan.duration, plan.durationUnit);
+          const durationText = `For ${formatPlanDuration(plan.duration, plan.durationUnit)} of focused training.`;
           const dNum = Number(plan.duration) || 1;
           const unitLabel = dNum === 1
             ? (plan.durationUnit === "DAYS" ? "day" : plan.durationUnit === "YEARS" ? "year" : "month")
