@@ -13,7 +13,6 @@ import {
   Dumbbell,
   Eye,
   EyeOff,
-  HeartPulse,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -22,11 +21,9 @@ import {
   Phone,
   Play,
   ShieldCheck,
-  Star,
   Trophy,
   UserRound,
   Users,
-  Utensils,
   X,
   Zap,
 } from "lucide-react";
@@ -311,30 +308,6 @@ function Landing({ onLogin, onRegister }) {
     },
   ];
 
-  const testimonials = [
-    {
-      name: "Rohit Kumar",
-      duration: "3 months member",
-      avatar: "RK",
-      quote:
-        "Best gym in the city. Amazing trainers, heavy-duty equipment, and an intensely supportive environment. I feel much stronger and more confident now.",
-    },
-    {
-      name: "Anjali Sharma",
-      duration: "6 months member",
-      avatar: "AS",
-      quote:
-        "The personalized workout routine and diet guidance actually work. Lost 12 kg while gaining real strength, energy, and mental discipline!",
-    },
-    {
-      name: "Priyansh Mehta",
-      duration: "1 year member",
-      avatar: "PM",
-      quote:
-        "Great community and exceptionally well-equipped gym. Coaches are dedicated, the atmosphere is electric, and the digital portal makes tracking effortless.",
-    },
-  ];
-
   const scrollTo = (id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
@@ -414,6 +387,7 @@ function Landing({ onLogin, onRegister }) {
             className="mobile-hamburger-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -449,184 +423,28 @@ function Landing({ onLogin, onRegister }) {
         </div>
       )}
 
-      {/* 2. CINEMATIC HERO SECTION */}
-      <section className="cinematic-hero" id="home">
-        <div className="hero-bg-layer">
-          <img
-            src="/images/hero-athlete.jpg"
-            alt="Warriors Gym Champion Athlete"
-            className="hero-bg-img"
-            fetchpriority="high"
-          />
-          <div className="hero-vignette-overlay" />
-          <div className="hero-red-ambient-glow" />
-          <div className="hero-ambient-wall-text" aria-hidden="true">
-            DISCIPLINE BUILDS FREEDOM
-          </div>
-        </div>
-
-        <div className="hero-inner-container">
-          <div className="hero-content-col">
-            <div className="hero-top-badge">
-              <span className="badge-dot" /> EST. 2018 · WARRIORS PERFORMANCE CLUB
-            </div>
-            <h1 className="hero-giant-heading">
-              BUILD<br />
-              YOUR<br />
-              <span className="text-crimson">STRENGTH.</span>
-            </h1>
-            <p className="hero-lead-text">
-              A focused training environment for people who are serious about becoming harder to stop.
-            </p>
-            <div className="hero-cta-group">
-              <button
-                type="button"
-                className="btn-primary-crimson"
-                onClick={() => onRegister()}
-              >
-                Join Warriors <ArrowUpRight size={16} />
-              </button>
-              <button
-                type="button"
-                className="btn-secondary-glass"
-                onClick={() => scrollTo("membership")}
-              >
-                View Plans
-              </button>
-            </div>
-            <div className="hero-social-proof-pill">
-              <div className="avatar-stack">
-                <span className="av-circle av-1">AS</span>
-                <span className="av-circle av-2">RK</span>
-                <span className="av-circle av-3">PM</span>
-              </div>
-              <div className="proof-ratings-text">
-                <div className="proof-score">
-                  <Star size={13} fill="#f59e0b" color="#f59e0b" /> 4.9 / 5
-                </div>
-                <div className="proof-caption">from 240+ warriors</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-right-badge-wrap">
-            <div className="hero-floating-glass-badge">
-              <small className="badge-num">04 / 08</small>
-              <b className="badge-tag">DISCIPLINE OVER MOTIVATION</b>
-              <ArrowUpRight size={14} className="badge-arrow" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. 4 PILLARS FEATURE STRIP */}
-      <section className="pillars-strip">
-        <div className="pillars-grid">
-          <div className="pillar-card">
-            <div className="pillar-icon-box">
-              <Dumbbell size={20} />
-            </div>
-            <div className="pillar-text">
-              <h3>TRAIN WITH INTENT</h3>
-              <p>Structured workout plans for real results</p>
-            </div>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-icon-box">
-              <Utensils size={20} />
-            </div>
-            <div className="pillar-text">
-              <h3>EAT WITH PURPOSE</h3>
-              <p>Personalized diet guidance for your goals</p>
-            </div>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-icon-box">
-              <HeartPulse size={20} />
-            </div>
-            <div className="pillar-text">
-              <h3>LIVE WITH POWER</h3>
-              <p>Build strength, confidence and better habits</p>
-            </div>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-icon-box">
-              <Users size={20} />
-            </div>
-            <div className="pillar-text">
-              <h3>SUPPORTIVE COMMUNITY</h3>
-              <p>Surround yourself with like-minded people</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. THE WARRIORS METHOD */}
-      <section className="method-section" id="method">
-        <div className="method-container">
-          <div className="method-left-copy">
-            <span className="kicker-tag">THE WARRIORS METHOD</span>
-            <h2 className="section-huge-heading">
-              YOUR NEXT LEVEL<br />
-              IS <span className="text-crimson">BUILT DAILY.</span>
-            </h2>
-            <p className="method-desc">
-              We combine intelligent programming, honest coaching, and a community that expects more from you. No noise. No shortcuts. Just the work that changes everything.
-            </p>
-            <button
-              type="button"
-              className="btn-primary-crimson method-btn"
-              onClick={() => scrollTo("membership")}
-            >
-              Our Method <ArrowUpRight size={16} />
+      <section className="club-hero" id="home" aria-labelledby="club-title">
+        <div className="club-intro">
+          <p className="club-location"><MapPin size={15} /> Sadholi Kadeem</p>
+          <h1 id="club-title">Build your<br />strength<span>.</span></h1>
+          <p className="club-intro-copy">Personal workout plans, nutrition guidance and a place to put in the work.</p>
+          <div className="club-actions">
+            <button type="button" className="btn-primary-crimson" onClick={() => scrollTo("membership")}>
+              Explore plans <ArrowRight size={17} />
+            </button>
+            <button type="button" className="club-text-link" onClick={() => onRegister()}>
+              Join Warriors <ArrowUpRight size={16} />
             </button>
           </div>
-
-          <div className="method-center-media">
-            <div className="media-frame" onClick={() => setStoryModalOpen(true)}>
-              {methodImages.map((img, idx) => (
-                <img
-                  key={img.src}
-                  src={img.src}
-                  alt={img.alt}
-                  className={`method-media-img ${idx === methodImageIndex ? "method-img-active" : ""}`}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                />
-              ))}
-              <div className="media-overlay-glow" />
-              <button
-                type="button"
-                className="play-story-btn"
-                onClick={(e) => { e.stopPropagation(); setStoryModalOpen(true); }}
-                aria-label="Watch Our Story"
-              >
-                <span className="play-icon-circle"><Play size={20} fill="#fff" /></span>
-                <span className="play-label">WATCH OUR STORY</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="method-right-stats">
-            <div className="stat-box">
-              <b className="stat-number">06</b>
-              <small className="stat-label">Years sharpening the craft</small>
-            </div>
-            <div className="stat-divider" />
-            <div className="stat-box">
-              <b className="stat-number">240+</b>
-              <small className="stat-label">Active warriors in the club</small>
-            </div>
-            <div className="stat-divider" />
-            <div className="stat-box">
-              <b className="stat-number">24/7</b>
-              <small className="stat-label">Digital training companion</small>
-            </div>
-          </div>
+        </div>
+        <div className="club-portrait">
+          <img src="/images/hero-athlete.jpg" alt="Athlete training with dumbbells at Warriors Gym" fetchPriority="high" />
         </div>
       </section>
+      <div className="club-visit">
+        <span><Clock size={16} /> Open daily <b>6 AM to 10 PM</b></span>
+        <a href="https://wa.me/919761933379" target="_blank" rel="noreferrer">Talk to the gym <ArrowUpRight size={15} /></a>
+      </div>
 
       {/* 5. MEMBERSHIP PLANS (FROM MONGODB) */}
       <section className="membership-section" id="membership">
@@ -642,7 +460,7 @@ function Landing({ onLogin, onRegister }) {
             className="view-all-plans-link"
             onClick={() => onRegister()}
           >
-            View All Plans <ArrowUpRight size={15} />
+            Create account <ArrowUpRight size={15} />
           </button>
         </div>
 
@@ -714,13 +532,60 @@ function Landing({ onLogin, onRegister }) {
         </div>
       </section>
 
+      {/* 4. THE WARRIORS METHOD */}
+      <section className="method-section" id="method">
+        <div className="method-container">
+          <div className="method-left-copy">
+            <span className="kicker-tag">THE WARRIORS METHOD</span>
+            <h2 className="section-huge-heading">
+              Training with<br /><span className="text-crimson">direction.</span>
+            </h2>
+            <p className="method-desc">
+              Follow your workout routine, check your nutrition plan and track your progress in your member portal.
+            </p>
+            <button
+              type="button"
+              className="btn-primary-crimson method-btn"
+              onClick={() => scrollTo("membership")}
+            >
+              Explore plans <ArrowUpRight size={16} />
+            </button>
+          </div>
+
+          <div className="method-center-media">
+            <div className="media-frame" onClick={() => setStoryModalOpen(true)}>
+              {methodImages.map((img, idx) => (
+                <img
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  className={`method-media-img ${idx === methodImageIndex ? "method-img-active" : ""}`}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                />
+              ))}
+              <div className="media-overlay-glow" />
+              <button
+                type="button"
+                className="play-story-btn"
+                onClick={(e) => { e.stopPropagation(); setStoryModalOpen(true); }}
+                aria-label="Watch Our Story"
+              >
+                <span className="play-icon-circle"><Play size={20} fill="#fff" /></span>
+                <span className="play-label">WATCH OUR STORY</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* 7. WARRIORS TRANSFORMATIONS */}
       <section className="transformations-section" id="transformation">
         <div className="transformations-header-row">
           <div>
-            <span className="kicker-tag">REAL PEOPLE. REAL RESULTS.</span>
+            <span className="kicker-tag">MEMBER PROGRESS</span>
             <h2 className="section-huge-heading">
-              WARRIORS <span className="text-crimson">TRANSFORMATIONS.</span>
+              Training <span className="text-crimson">results.</span>
             </h2>
           </div>
           <div className="carousel-nav-arrows">
@@ -805,86 +670,14 @@ function Landing({ onLogin, onRegister }) {
         </div>
       </section>
 
-      {/* 8. MEMBER TESTIMONIALS */}
-      <section className="testimonials-section">
-        <div className="section-title-wrap">
-          <span className="kicker-tag">WHAT OUR MEMBERS SAY</span>
-          <h2 className="section-huge-heading">
-            A STRONGER <span className="text-crimson">COMMUNITY EVERYDAY.</span>
-          </h2>
+      <section className="club-join" aria-labelledby="club-join-heading">
+        <div>
+          <h2 id="club-join-heading">Ready to train<span>?</span></h2>
+          <p>Create your member account to get started.</p>
         </div>
-
-        <div className="testimonials-grid">
-          {testimonials.map((testi, idx) => (
-            <div key={idx} className="testimonial-luxury-card">
-              <div className="testimonial-author-row">
-                <div className="testimonial-avatar-wrap">
-                  <span className="testi-av">{testi.avatar}</span>
-                </div>
-                <div className="testimonial-author-info">
-                  <h4 className="testi-author-name">{testi.name}</h4>
-                  <small className="testi-author-meta">{testi.duration}</small>
-                  <div className="testi-stars">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} size={13} fill="#f59e0b" color="#f59e0b" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <p className="testimonial-quote-body">
-                "{testi.quote}"
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 9. FINAL CALL-TO-ACTION BANNER */}
-      <section className="cta-banner-section">
-        <div className="cta-banner-inner">
-          <img
-            src="/images/cta-banner.jpg"
-            alt="Warriors Gym Discipline"
-            className="cta-banner-bg-img"
-            loading="lazy"
-          />
-          <div className="cta-banner-overlay" />
-
-          <div className="cta-banner-content-col">
-            <h2 className="cta-banner-heading">
-              READY TO BECOME<br />
-              A <span className="text-crimson">WARRIOR?</span>
-            </h2>
-            <p className="cta-banner-subtitle">
-              Join a community that pushes you, supports you and helps you build a stronger, healthier, better you.
-            </p>
-            <div className="cta-btn-wrap">
-              <button
-                type="button"
-                className="btn-primary-crimson cta-join-btn"
-                onClick={() => onRegister()}
-              >
-                Join Now <ArrowUpRight size={17} />
-              </button>
-            </div>
-
-            <div className="cta-perks-row">
-              <div className="cta-perk"><Check size={14} className="text-crimson" /> No Long Contracts</div>
-              <div className="cta-perk"><HeartPulse size={14} className="text-crimson" /> Expert Guidance</div>
-              <div className="cta-perk"><Users size={14} className="text-crimson" /> Supportive Community</div>
-              <div className="cta-perk"><Trophy size={14} className="text-crimson" /> Real Results</div>
-            </div>
-          </div>
-
-          <div className="cta-banner-quote-col" aria-hidden="true">
-            <div className="stencil-phrase">
-              <span>DISCIPLINE</span>
-              <span>TODAY</span>
-              <span className="accent-phrase">A STRONGER</span>
-              <span className="accent-phrase">TOMORROW</span>
-            </div>
-          </div>
-        </div>
+        <button type="button" className="btn-primary-crimson" onClick={() => onRegister()}>
+          Join Warriors <ArrowUpRight size={17} />
+        </button>
       </section>
 
       {/* 10. PREMIUM FOOTER */}
@@ -974,7 +767,7 @@ function Landing({ onLogin, onRegister }) {
                 <div className="story-video-text">
                   <h3>THE STANDARD NEVER DROPS.</h3>
                   <p>
-                    Every rep counts. We combine heavy-duty strength equipment, structured progressive coaching, and a driven community that pushes you past your limits.
+                    Our gym pairs strength equipment with structured coaching. Members can follow their training routine and nutrition plan in the portal.
                   </p>
                   <button
                     type="button"

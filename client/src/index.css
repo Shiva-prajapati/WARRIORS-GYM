@@ -324,144 +324,86 @@ h3 {
   padding: 12px 18px;
 }
 
-/* 2. CINEMATIC HERO SECTION */
-.cinematic-hero {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  padding: 80px 4vw 70px;
-  overflow: hidden;
+/* Public club homepage */
+.club-hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  max-width: 1680px;
+  margin-inline: auto;
   background: #08090c;
 }
-
-.hero-bg-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
+.club-intro {
+  align-self: center;
+  padding: clamp(48px, 7vw, 112px) 4vw;
 }
-
-.hero-bg-img {
+.club-location, .club-actions, .club-text-link, .club-visit,
+.club-visit span, .club-visit a {
+  display: flex;
+  align-items: center;
+}
+.club-location {
+  gap: 8px;
+  color: #cbd5e1;
+  font: 12px "DM Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.club-location svg, .club-visit svg, .club-intro h1 span, .club-join span {
+  color: #ef4444;
+}
+.club-intro h1, .club-join h2 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .92;
+  letter-spacing: -.025em;
+}
+.club-intro h1 {
+  font-size: clamp(64px, 8.6vw, 148px);
+  margin: 30px 0 22px;
+}
+.club-intro-copy {
+  max-width: 38ch;
+  color: #cbd5e1;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.6;
+}
+.club-actions { gap: 22px; flex-wrap: wrap; margin-top: 28px; }
+.club-text-link, .club-visit a {
+  gap: 6px;
+  background: transparent;
+  color: #fff;
+  border-bottom: 1px solid #737c8e;
+  padding: 8px 0;
+  font-weight: 700;
+}
+.club-text-link:hover, .club-visit a:hover { border-color: #ef4444; }
+.club-portrait { position: relative; min-height: clamp(440px, 40vw, 680px); }
+.club-portrait img {
+  position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right 30%;
-  opacity: 0.42;
-  filter: contrast(1.15) brightness(0.85);
+  object-position: center 40%;
 }
-
-.hero-vignette-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 75% 45%, rgba(8, 9, 12, 0.1) 0%, rgba(8, 9, 12, 0.85) 65%, #08090c 100%),
-    linear-gradient(90deg, #08090c 0%, rgba(8, 9, 12, 0.85) 45%, rgba(8, 9, 12, 0.25) 100%),
-    linear-gradient(0deg, #08090c 0%, transparent 35%);
-}
-
-.hero-red-ambient-glow {
-  position: absolute;
-  top: 15%;
-  right: 20%;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.22) 0%, transparent 68%);
-  filter: blur(65px);
-  pointer-events: none;
-}
-
-.hero-ambient-wall-text {
-  position: absolute;
-  bottom: 6%;
-  right: -2%;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(48px, 9vw, 130px);
-  font-weight: 900;
-  color: rgba(255, 255, 255, 0.025);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-  transform: rotate(-3deg);
-}
-
-.hero-inner-container {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-  display: flex;
+.club-visit {
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 12px max(4vw, calc((100vw - 1320px) / 2));
+  border-block: 1px solid rgba(255,255,255,.12);
+  background: #111319;
+  color: #cbd5e1;
+  font-size: 13px;
 }
-
-.hero-content-col {
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.hero-top-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "DM Mono", monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  padding: 6px 14px;
-  border-radius: 9999px;
-  width: fit-content;
-  text-transform: uppercase;
-}
-
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ef4444;
-  box-shadow: 0 0 8px #ef4444;
-}
-
-.hero-giant-heading {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(52px, 7.5vw, 98px);
-  font-weight: 900;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin: 0;
-}
+.club-visit span { gap: 8px; }
+.club-visit b { color: #fff; }
+.cinematic-landing [id] { scroll-margin-top: 76px; }
+.cinematic-landing :focus-visible { outline: 2px solid white; outline-offset: 3px; }
 
 .text-crimson {
   color: #ef4444;
-  text-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
-}
 
-.hero-lead-text {
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.55;
-  color: #94a3b8;
-  max-width: 520px;
-  margin: 0;
-  font-weight: 400;
-}
-
-.hero-cta-group {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 8px;
-  flex-wrap: wrap;
 }
 
 .btn-primary-crimson {
@@ -511,173 +453,6 @@ h3 {
   color: #ffffff;
 }
 
-.hero-social-proof-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  background: rgba(18, 20, 26, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 8px 18px;
-  border-radius: 9999px;
-  width: fit-content;
-  margin-top: 10px;
-}
-
-.avatar-stack {
-  display: flex;
-  align-items: center;
-}
-
-.av-circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #0f1117;
-  margin-left: -8px;
-}
-
-.av-circle:first-child {
-  margin-left: 0;
-}
-
-.av-1 {
-  background: #b91c1c;
-  color: #ffffff;
-}
-
-.av-2 {
-  background: #374151;
-  color: #e5e7eb;
-}
-
-.av-3 {
-  background: #0f766e;
-  color: #ffffff;
-}
-
-.proof-ratings-text {
-  display: flex;
-  flex-direction: column;
-  font-size: 11px;
-}
-
-.proof-score {
-  font-weight: 700;
-  color: #f1f5f9;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.proof-caption {
-  color: #94a3b8;
-  font-size: 10px;
-  font-family: "DM Mono", monospace;
-}
-
-.hero-right-badge-wrap {
-  padding-bottom: 20px;
-}
-
-.hero-floating-glass-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(18, 20, 26, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 12px 20px;
-  border-radius: 12px;
-  color: #f1f5f9;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.badge-num {
-  font-family: "DM Mono", monospace;
-  font-size: 11px;
-  color: #ef4444;
-  font-weight: 700;
-}
-
-.badge-tag {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.badge-arrow {
-  color: #ef4444;
-}
-
-/* 3. 4 PILLARS FEATURE STRIP */
-.pillars-strip {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: #0b0c10;
-  padding: 32px 4vw;
-}
-
-.pillars-grid {
-  max-width: 1320px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-.pillar-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px;
-  border-radius: 8px;
-  transition: transform 0.2s ease;
-}
-
-.pillar-card:hover {
-  transform: translateY(-2px);
-}
-
-.pillar-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  color: #ef4444;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.pillar-text h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin: 0 0 4px;
-}
-
-.pillar-text p {
-  font-size: 12px;
-  color: #828a99;
-  margin: 0;
-  line-height: 1.4;
-}
-
 /* 4. THE WARRIORS METHOD */
 .method-section {
   padding: 110px 4vw;
@@ -689,7 +464,7 @@ h3 {
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.1fr 1.3fr 0.8fr;
+  grid-template-columns: .85fr 1.15fr;
   gap: 48px;
   align-items: center;
 }
@@ -737,7 +512,7 @@ h3 {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 4/5;
+  aspect-ratio: 3/2;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
@@ -817,44 +592,6 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.method-right-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  background: rgba(16, 18, 24, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  padding: 36px 32px;
-  border-radius: 16px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.stat-box {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.stat-number {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(42px, 4.5vw, 60px);
-  font-weight: 900;
-  line-height: 0.95;
-  color: #ffffff;
-  letter-spacing: -0.04em;
-}
-
-.stat-label {
-  font-size: 13px;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.stat-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 /* 5. MEMBERSHIP PLANS (FROM MONGODB) */
@@ -1079,12 +816,6 @@ h3 {
   width: 100%;
 }
 
-.section-title-wrap {
-  max-width: 1320px;
-  margin: 0 auto 50px;
-  text-align: left;
-}
-
 /* 7. WARRIORS TRANSFORMATIONS */
 .transformations-section {
   padding: 100px 4vw;
@@ -1122,6 +853,22 @@ h3 {
 .carousel-btn:hover {
   background: #ef4444;
   border-color: #ef4444;
+}
+
+@media (min-width: 960px) {
+  .transformations-section {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 800px);
+    gap: 5vw;
+    align-items: center;
+    justify-content: center;
+  }
+  .transformations-header-row {
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
 }
 
 /* SINGLE-CARD TRANSFORMATION CAROUSEL */
@@ -1318,212 +1065,20 @@ h3 {
   color: #64748b;
 }
 
-/* 8. MEMBER TESTIMONIALS */
-.testimonials-section {
-  padding: 100px 4vw;
-  background: #08090c;
-}
-
-.testimonials-grid {
-  max-width: 1320px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.testimonial-luxury-card {
-  background: #111319;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  padding: 32px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  transition: transform 0.25s ease;
-}
-
-.testimonial-luxury-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.testimonial-author-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.testimonial-avatar-wrap {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #b91c1c 0%, #1e293b 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 14px;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-}
-
-.testimonial-author-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.testi-author-name {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-}
-
-.testi-author-meta {
-  font-size: 11px;
-  color: #8e98a8;
-}
-
-.testi-stars {
-  display: flex;
-  gap: 3px;
-  margin-top: 4px;
-}
-
-.testimonial-quote-body {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #cbd5e1;
-  font-style: italic;
-  margin: 0;
-}
-
-/* 9. FINAL CALL-TO-ACTION BANNER */
-.cta-banner-section {
-  padding: 60px 4vw 100px;
-  background: #08090c;
-}
-
-.cta-banner-inner {
-  max-width: 1320px;
-  margin: 0 auto;
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  min-height: 400px;
+.club-join {
+  width: min(92%, 1320px);
+  margin: clamp(56px, 8vw, 112px) auto;
+  padding: clamp(30px, 5vw, 72px);
+  background: #131419;
+  border-left: 3px solid #ef4444;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 60px 60px;
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-}
-
-.cta-banner-bg-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(0.35) contrast(1.15);
-  pointer-events: none;
-}
-
-.cta-banner-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(12, 14, 20, 0.95) 0%, rgba(12, 14, 20, 0.8) 50%, rgba(12, 14, 20, 0.4) 100%),
-    radial-gradient(circle at 80% 50%, rgba(220, 38, 38, 0.2) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.cta-banner-content-col {
-  position: relative;
-  z-index: 2;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.cta-banner-heading {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(34px, 4.5vw, 54px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.cta-banner-subtitle {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #cbd5e1;
-  margin: 0;
-}
-
-.cta-btn-wrap {
-  margin-top: 6px;
-}
-
-.cta-join-btn {
-  font-size: 15px;
-  padding: 16px 36px;
-}
-
-.cta-perks-row {
-  display: flex;
+  gap: 28px;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 10px;
 }
-
-.cta-perk {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #e2e8f0;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 5px 12px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.cta-banner-quote-col {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.stencil-phrase {
-  display: flex;
-  flex-direction: column;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.15);
-  text-transform: uppercase;
-  text-align: right;
-  user-select: none;
-}
-
-.accent-phrase {
-  color: rgba(239, 68, 68, 0.5);
-}
+.club-join h2 { font-size: clamp(48px, 6vw, 96px); }
+.club-join p { color: #cbd5e1; margin-top: 12px; }
 
 /* 10. PREMIUM FOOTER */
 .cinematic-footer {
@@ -1778,25 +1333,8 @@ h3 {
 
 /* 12. RESPONSIVE BREAKPOINTS FOR CINEMATIC HOMEPAGE */
 @media (max-width: 1100px) {
-  .pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .method-container {
-    grid-template-columns: 1fr 1fr;
-  }
-  .method-right-stats {
-    grid-column: span 2;
-    flex-direction: row;
-    justify-content: space-between;
-  }
   .transformation-carousel-container {
     max-width: 580px;
-  }
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-  .cta-banner-quote-col {
-    display: none;
   }
 }
 
@@ -1807,22 +1345,9 @@ h3 {
   .mobile-hamburger-btn {
     display: flex;
   }
-  .hero-inner-container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 30px;
-  }
-  .hero-right-badge-wrap {
-    display: none;
-  }
   .method-container {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .method-right-stats {
-    grid-column: span 1;
-    flex-direction: column;
-    gap: 16px;
   }
   .footer-top-row {
     flex-direction: column;
@@ -1834,53 +1359,33 @@ h3 {
   }
 }
 
+@media (max-width: 700px) {
+  .club-hero { grid-template-columns: 1fr; }
+  .club-intro { padding: 42px max(16px, 4vw) 34px; }
+  .club-intro h1 { margin: 20px 0 14px; font-size: clamp(68px, 14vw, 98px); }
+  .club-portrait { min-height: 0; height: clamp(230px, 60vw, 390px); }
+  .club-actions { gap: 16px; }
+  .transformations-header-row { flex-wrap: wrap; gap: 10px; }
+}
+
 @media (max-width: 580px) {
   .cinematic-nav {
     height: 64px;
     padding: 0 16px;
   }
-  .hero-giant-heading {
-    font-size: 46px;
-  }
-  .cinematic-hero {
-    padding: 60px 16px 40px;
-    min-height: auto;
-  }
-  .hero-cta-group {
-    flex-direction: column;
-    width: 100%;
-  }
-  .btn-primary-crimson,
-  .btn-secondary-glass {
-    width: 100%;
-    justify-content: center;
-  }
-  .pillars-strip {
-    padding: 24px 16px;
-  }
-  .pillars-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+  .cinematic-nav-actions > .owner-link-btn { display: none; }
+  .cinematic-nav-actions { gap: 6px; }
+  .cinematic-nav .member-login-pill-btn { padding: 8px; font-size: 10px; }
+  .mobile-nav-drawer { top: 64px; overflow-y: auto; }
+  .club-visit { padding: 14px 16px; }
   .method-section,
   .membership-section,
-  .transformations-section,
-  .testimonials-section {
+  .transformations-section {
     padding: 60px 16px;
   }
   .membership-header-row {
     align-items: flex-start;
     flex-direction: column;
-  }
-  .cta-banner-section {
-    padding: 40px 16px 60px;
-  }
-  .cta-banner-inner {
-    padding: 36px 20px;
-    border-radius: 14px;
-  }
-  .cta-banner-heading {
-    font-size: 32px;
   }
   .membership-cards-grid {
     grid-template-columns: 1fr;
